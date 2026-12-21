@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-GPL--2.0--or--later-5C9E31?style=for-the-badge" alt="License"></a>
-  <a href="https://github.com/jgalea"><img src="https://img.shields.io/badge/BUILT%20BY-JEAN%20GALEA-8A2BE2?style=for-the-badge" alt="Built by"></a>
+  <a href="https://github.com/markzahra"><img src="https://img.shields.io/badge/BUILT%20BY-MARK%20ZAHRA-8A2BE2?style=for-the-badge" alt="Built by"></a>
 </p>
 
 <p align="center"><strong>Smart filters, inline and bulk editing, CSV export, conditional formatting and integrations for the Corinthian admin column manager.</strong></p>
@@ -29,7 +29,7 @@ Corinthian Admin Column Manager PRO extends the free Corinthian Admin Column Man
 
 ## Install
 
-Download `corinthian-pro.zip` from the [latest release](https://github.com/jgalea/corinthian-pro/releases/latest) and upload it under Plugins → Add New → Upload Plugin. Updates arrive through the normal WordPress updates screen.
+Download `corinthian-pro.zip` from the [latest release](https://github.com/markzahra/corinthian-pro/releases/latest) and upload it under Plugins → Add New → Upload Plugin. Updates arrive through the normal WordPress updates screen.
 
 ## Development
 

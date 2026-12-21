@@ -1,7 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-const CORINTHIAN_PRO_REPO = 'jgalea/corinthian-pro';
+const CORINTHIAN_PRO_REPO = 'markzahra/corinthian-pro';
 
 function corinthian_pro_latest_release() {
 	$release = get_site_transient( 'corinthian_pro_release' );
@@ -80,7 +80,7 @@ function corinthian_pro_plugin_info( $result, $action, $args ) {
 		'name'          => 'Corinthian Admin Column Manager PRO',
 		'slug'          => 'corinthian-pro',
 		'version'       => $release['version'],
-		'author'        => 'Jean Galea',
+		'author'        => 'Mark Zahra',
 		'homepage'      => 'https://github.com/' . CORINTHIAN_PRO_REPO,
 		'download_link' => $release['package'],
 		'requires'      => '6.9',
