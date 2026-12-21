@@ -4,8 +4,8 @@ namespace CorinthianPro\Rest;
 
 use Corinthian\Columns\ColumnType;
 use Corinthian\Columns\Config;
-use Corinthian\Columns\Editable;
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Editable;
+use CorinthianPro\Columns\Filterable;
 use Corinthian\Screens\Screen;
 
 defined( 'ABSPATH' ) || exit;

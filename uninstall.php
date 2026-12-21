@@ -18,7 +18,12 @@ $corinthian_pro_cleanup = static function () use ( $wpdb ) {
 };
 
 if ( is_multisite() ) {
-	foreach ( get_sites( array( 'number' => 0, 'fields' => 'ids' ) ) as $corinthian_pro_site ) {
+	foreach ( get_sites(
+		array(
+			'number' => 0,
+			'fields' => 'ids',
+		)
+	) as $corinthian_pro_site ) {
 		switch_to_blog( (int) $corinthian_pro_site );
 		$corinthian_pro_cleanup();
 		restore_current_blog();

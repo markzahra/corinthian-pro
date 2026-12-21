@@ -2,7 +2,7 @@
 
 namespace CorinthianPro\Admin;
 
-use Corinthian\Columns\Editable;
+use CorinthianPro\Columns\Editable;
 use Corinthian\Plugin;
 use Corinthian\Screens\Screen;
 use Corinthian\Sets\ColumnSet;

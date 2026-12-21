@@ -2,7 +2,7 @@
 
 namespace CorinthianPro\Integrations\WooCommerce;
 
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Filterable;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -2,7 +2,7 @@
 
 namespace CorinthianPro\Integrations\RankMath;
 
-use Corinthian\Columns\Types\PostFilter;
+use CorinthianPro\Columns\Types\PostFilter;
 
 defined( 'ABSPATH' ) || exit;
 

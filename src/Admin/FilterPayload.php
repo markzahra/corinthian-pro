@@ -117,7 +117,7 @@ final class FilterPayload {
 	private function rule_problem( array $rule, Screen $screen, ColumnSet $set ): string {
 		$config = $set->column( $rule['column'] );
 		$type   = $config ? $this->plugin->registry->get( $config->type ) : null;
-		if ( ! $config || ! $type instanceof \Corinthian\Columns\Filterable || false === $config->setting( 'filterable', true ) ) {
+		if ( ! $config || ! $type instanceof \CorinthianPro\Columns\Filterable || false === $config->setting( 'filterable', true ) ) {
 			return 'unknown_column';
 		}
 		$operators = $type->filter_operators( $config, $screen );
@@ -141,7 +141,7 @@ final class FilterPayload {
 		$native = $screen->native_columns();
 		foreach ( $set->columns as $config ) {
 			$type = $this->plugin->registry->get( $config->type );
-			if ( ! $type instanceof \Corinthian\Columns\Filterable || false === $config->setting( 'filterable', true ) ) {
+			if ( ! $type instanceof \CorinthianPro\Columns\Filterable || false === $config->setting( 'filterable', true ) ) {
 				continue;
 			}
 			$operators = $type->filter_operators( $config, $screen );

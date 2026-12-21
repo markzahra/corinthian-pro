@@ -3,7 +3,7 @@
 namespace CorinthianPro\Rest;
 
 use Corinthian\Columns\Config;
-use Corinthian\Columns\Editable;
+use CorinthianPro\Columns\Editable;
 use CorinthianPro\Filters\FilterSet;
 use Corinthian\Plugin;
 use Corinthian\Rest\SetsController;

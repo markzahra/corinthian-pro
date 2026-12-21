@@ -2,8 +2,8 @@
 
 namespace CorinthianPro\Rest;
 
-use Corinthian\Columns\Filterable;
-use Corinthian\Columns\FilterOptions;
+use CorinthianPro\Columns\Filterable;
+use CorinthianPro\Columns\FilterOptions;
 use Corinthian\Plugin;
 use Corinthian\Rest\SetsController;
 use WP_Error;

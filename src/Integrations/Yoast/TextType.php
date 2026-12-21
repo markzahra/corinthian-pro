@@ -3,8 +3,8 @@
 namespace CorinthianPro\Integrations\Yoast;
 
 use Corinthian\Columns\Config;
-use Corinthian\Columns\Editable;
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Editable;
+use CorinthianPro\Columns\Filterable;
 use Corinthian\Columns\Sortable;
 use CorinthianPro\Integrations\RankMath\MetaText;
 use Corinthian\Screens\Screen;

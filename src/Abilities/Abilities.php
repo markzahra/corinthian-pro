@@ -206,8 +206,8 @@ final class Abilities {
 						'id'        => $config->id,
 						'label'     => '' !== $config->label ? $config->label : ( $screen->native_columns()[ (string) $config->setting( 'key' ) ] ?? $config->id ),
 						'type'      => $config->type,
-						'operators' => $type instanceof \Corinthian\Columns\Filterable ? array_column( $type->filter_operators( $config, $screen ), 'op' ) : array(),
-						'editable'  => $type instanceof \Corinthian\Columns\Editable && false !== $config->setting( 'editable', true ),
+						'operators' => $type instanceof \CorinthianPro\Columns\Filterable ? array_column( $type->filter_operators( $config, $screen ), 'op' ) : array(),
+						'editable'  => $type instanceof \CorinthianPro\Columns\Editable && false !== $config->setting( 'editable', true ),
 					);
 				}
 				$out[] = array(

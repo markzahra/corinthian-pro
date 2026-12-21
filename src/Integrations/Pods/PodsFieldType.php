@@ -5,8 +5,8 @@ namespace CorinthianPro\Integrations\Pods;
 use Corinthian\Columns\AbstractType;
 use Corinthian\Columns\ConditionallySortable;
 use Corinthian\Columns\Config;
-use Corinthian\Columns\Editable;
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Editable;
+use CorinthianPro\Columns\Filterable;
 use Corinthian\Columns\Sortable;
 use Corinthian\Screens\Screen;
 
@@ -156,7 +156,7 @@ final class PodsFieldType extends AbstractType implements Sortable, Filterable, 
 		}
 		$name = (string) $field['name'];
 		$verb = 'clear' === $mode ? 'delete' : ( metadata_exists( $object, $object_id, $name ) ? 'edit' : 'add' );
-		if ( ! \Corinthian\Columns\MetaCaps::can( "{$verb}_{$object}_meta", $object_id, $name ) ) {
+		if ( ! \CorinthianPro\Columns\MetaCaps::can( "{$verb}_{$object}_meta", $object_id, $name ) ) {
 			return new \WP_Error( 'corinthian_protected', __( 'You cannot change this field.', 'corinthian-pro' ) );
 		}
 

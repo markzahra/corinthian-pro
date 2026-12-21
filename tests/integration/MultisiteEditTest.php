@@ -6,7 +6,7 @@ use Corinthian\Columns\Registry;
 use Corinthian\Columns\Types\ScreenTypeLoader;
 use Corinthian\Columns\Types\Sites\SiteTypeLoader;
 use Corinthian\Columns\Config;
-use Corinthian\Columns\Editable;
+use CorinthianPro\Columns\Editable;
 use Corinthian\Plugin;
 use Corinthian\Screens\NetworkSiteScreen;
 use Corinthian\Screens\NetworkUserScreen;

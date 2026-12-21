@@ -44,6 +44,10 @@ Integration tests run inside a WordPress test environment that also loads the fr
 
 ## Changelog
 
+### 0.4.0
+
+Pro now carries the filtering and inline and bulk editing for the free plugin's own columns: posts, custom fields, users, comments, terms, media and network sites. It needs Corinthian Admin Column Manager 0.3.0 or newer, which hands its column types to Pro through the `corinthian_type_class` filter. Filters, segments, edits, exports and the Abilities API work as before.
+
 ### 0.3.0
 
 - Filter values come from a searchable picker that lists the values in use: authors, terms with their parent names and custom field values.

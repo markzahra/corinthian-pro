@@ -1195,7 +1195,7 @@ class AcfTest extends WP_UnitTestCase {
 		};
 		add_filter( 'map_meta_cap', $thrower );
 		try {
-			\Corinthian\Columns\MetaCaps::can( 'edit_post_meta', $this->p['p1'], 'anything' );
+			\CorinthianPro\Columns\MetaCaps::can( 'edit_post_meta', $this->p['p1'], 'anything' );
 			$this->fail( 'The check should have thrown.' );
 		} catch ( \RuntimeException $e ) {
 			$this->assertSame( 'boom', $e->getMessage() );

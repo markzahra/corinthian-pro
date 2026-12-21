@@ -2,7 +2,7 @@
 
 namespace CorinthianPro\Integrations\WooCommerce;
 
-use Corinthian\Columns\Editable;
+use CorinthianPro\Columns\Editable;
 
 defined( 'ABSPATH' ) || exit;
 

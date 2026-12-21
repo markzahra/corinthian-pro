@@ -2,7 +2,7 @@
 
 namespace CorinthianPro\Filters;
 
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Filterable;
 use Corinthian\Screens\Screen;
 
 defined( 'ABSPATH' ) || exit;

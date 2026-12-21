@@ -3,7 +3,7 @@
 namespace CorinthianPro\Tests;
 
 use Corinthian\Columns\Config;
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Filterable;
 use Corinthian\Columns\Registry;
 use Corinthian\Columns\Sortable;
 use CorinthianPro\Integrations\Wpra\WpraApi;

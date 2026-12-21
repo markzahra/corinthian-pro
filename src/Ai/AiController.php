@@ -4,8 +4,8 @@ namespace CorinthianPro\Ai;
 
 use Corinthian\Columns\Config;
 use Corinthian\Columns\ColumnType;
-use Corinthian\Columns\Editable;
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Editable;
+use CorinthianPro\Columns\Filterable;
 use CorinthianPro\Filters\FilterSet;
 use Corinthian\Plugin;
 use Corinthian\Rest\SetsController;

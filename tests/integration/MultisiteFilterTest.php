@@ -2,7 +2,7 @@
 
 namespace CorinthianPro\Tests;
 
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Filterable;
 use Corinthian\Columns\Registry;
 use Corinthian\Columns\Types\ScreenTypeLoader;
 use Corinthian\Columns\Types\Sites\SiteTypeLoader;

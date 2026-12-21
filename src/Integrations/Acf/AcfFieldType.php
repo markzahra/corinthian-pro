@@ -4,8 +4,8 @@ namespace CorinthianPro\Integrations\Acf;
 
 use Corinthian\Columns\AbstractType;
 use Corinthian\Columns\Config;
-use Corinthian\Columns\Editable;
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Editable;
+use CorinthianPro\Columns\Filterable;
 use Corinthian\Columns\Sortable;
 use Corinthian\Screens\Screen;
 
@@ -147,7 +147,7 @@ final class AcfFieldType extends AbstractType implements Sortable, Filterable, E
 		$object = $screen->object_type();
 		$name   = (string) $field['name'];
 		$verb   = 'clear' === $mode ? 'delete' : ( metadata_exists( $object, $object_id, $name ) ? 'edit' : 'add' );
-		if ( ! \Corinthian\Columns\MetaCaps::can( "{$verb}_{$object}_meta", $object_id, $name ) ) {
+		if ( ! \CorinthianPro\Columns\MetaCaps::can( "{$verb}_{$object}_meta", $object_id, $name ) ) {
 			return new \WP_Error( 'corinthian_protected', __( 'You cannot change this field.', 'corinthian-pro' ) );
 		}
 

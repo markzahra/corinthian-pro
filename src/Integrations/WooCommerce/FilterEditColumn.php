@@ -2,8 +2,8 @@
 
 namespace CorinthianPro\Integrations\WooCommerce;
 
-use Corinthian\Columns\Editable;
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Editable;
+use CorinthianPro\Columns\Filterable;
 
 defined( 'ABSPATH' ) || exit;
 

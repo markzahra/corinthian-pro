@@ -3,9 +3,9 @@
 namespace CorinthianPro\Integrations\Wpra;
 
 use Corinthian\Columns\Config;
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Filterable;
 use Corinthian\Columns\Sortable;
-use Corinthian\Columns\Types\PostFilter;
+use CorinthianPro\Columns\Types\PostFilter;
 use Corinthian\Screens\Screen;
 
 defined( 'ABSPATH' ) || exit;

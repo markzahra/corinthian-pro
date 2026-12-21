@@ -3,7 +3,7 @@
 namespace CorinthianPro\Tests;
 
 use Corinthian\Columns\Config;
-use Corinthian\Columns\Editable;
+use CorinthianPro\Columns\Editable;
 use Corinthian\Columns\Registry;
 use Corinthian\Columns\Types\TypeLoader;
 use Corinthian\Screens\PostTypeScreen;

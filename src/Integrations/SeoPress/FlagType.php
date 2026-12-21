@@ -3,10 +3,10 @@
 namespace CorinthianPro\Integrations\SeoPress;
 
 use Corinthian\Columns\Config;
-use Corinthian\Columns\Editable;
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Editable;
+use CorinthianPro\Columns\Filterable;
 use Corinthian\Columns\Sortable;
-use Corinthian\Columns\Types\PostFilter;
+use CorinthianPro\Columns\Types\PostFilter;
 use Corinthian\Screens\Screen;
 use WP_Error;
 

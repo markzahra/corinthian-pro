@@ -3,7 +3,7 @@
 namespace CorinthianPro\Integrations\BuddyPress;
 
 use Corinthian\Columns\Config;
-use Corinthian\Columns\Filterable;
+use CorinthianPro\Columns\Filterable;
 use Corinthian\Columns\Sortable;
 use Corinthian\Screens\Screen;
 

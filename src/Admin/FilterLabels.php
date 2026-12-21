@@ -2,7 +2,7 @@
 
 namespace CorinthianPro\Admin;
 
-use Corinthian\Columns\FilterOptions;
+use CorinthianPro\Columns\FilterOptions;
 use Corinthian\Plugin;
 use Corinthian\Screens\Screen;
 use Corinthian\Sets\ColumnSet;
