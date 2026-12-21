@@ -6,11 +6,11 @@
  * Requires at least: 6.9
  * Requires PHP:      8.1
  * Requires Plugins:  corinthian-admin-column-manager
- * Author:            Mark Zahra
+ * Author:            RebelCode
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       corinthian-pro
- * Update URI:        https://github.com/markzahra/corinthian-pro
+ * Update URI:        https://github.com/RebelCode/corinthian-pro
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

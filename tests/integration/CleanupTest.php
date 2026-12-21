@@ -66,11 +66,11 @@ final class CleanupTest extends WP_UnitTestCase {
 		};
 		$good = array(
 			'tag_name' => 'v1.2.3',
-			'html_url' => 'https://github.com/markzahra/corinthian-pro/releases/tag/v1.2.3',
+			'html_url' => 'https://github.com/RebelCode/corinthian-pro/releases/tag/v1.2.3',
 			'assets'   => array(
 				array(
 					'name'                 => 'corinthian-pro.zip',
-					'browser_download_url' => 'https://github.com/markzahra/corinthian-pro/releases/download/v1.2.3/corinthian-pro.zip',
+					'browser_download_url' => 'https://github.com/RebelCode/corinthian-pro/releases/download/v1.2.3/corinthian-pro.zip',
 				),
 			),
 		);
