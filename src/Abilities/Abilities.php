@@ -7,6 +7,7 @@ use CorinthianPro\Filters\Matcher;
 use Corinthian\Plugin;
 use CorinthianPro\Rest\SegmentsController;
 use CorinthianPro\Rest\EditController;
+use CorinthianPro\Screens\ScreenObjects;
 use WP_Error;
 use WP_REST_Request;
 
@@ -238,7 +239,7 @@ final class Abilities {
 		}
 		$limit = max( 1, min( self::MAX_FIND, (int) ( $input['limit'] ?? self::MAX_FIND ) ) );
 		// Fetch one extra to know whether the result was cut off.
-		$ids = array_values( array_filter( Matcher::ids( $screen, $set, $filter, null, $limit + 1 ), array( $screen, 'user_can_read' ) ) );
+		$ids = array_values( array_filter( Matcher::ids( $screen, $set, $filter, null, $limit + 1 ), static fn( int $id ) => ScreenObjects::can_read( $screen, $id ) ) );
 		return array(
 			'ids'       => array_slice( $ids, 0, $limit ),
 			'truncated' => count( $ids ) > $limit,

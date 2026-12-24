@@ -11,6 +11,7 @@
 			<file>tests/integration/MultisiteFilterTest.php</file>
 			<file>tests/integration/MultisiteFilterValuesTest.php</file>
 			<file>tests/integration/MultisiteTransferTest.php</file>
+			<file>tests/integration/ScreenObjectsTest.php</file>
 		</testsuite>
 	</testsuites>
 	<groups>

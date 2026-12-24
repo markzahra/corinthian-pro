@@ -7,6 +7,8 @@ use CorinthianPro\Filters\FilterSet;
 use Corinthian\Plugin;
 use Corinthian\Screens\Screen;
 use Corinthian\Sets\ColumnSet;
+use CorinthianPro\Screens\OwnsObjects;
+use CorinthianPro\Screens\ScreenObjects;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -79,7 +81,7 @@ final class CsvExporter {
 		do {
 			$ids = $this->ids( $screen, $set, $filter, $offset );
 			foreach ( $ids as $id ) {
-				if ( ! $screen->user_can_read( $id ) ) {
+				if ( ! ScreenObjects::can_read( $screen, $id ) ) {
 					continue;
 				}
 				$row = array( $id );
@@ -294,7 +296,7 @@ final class CsvExporter {
 				return array_map( 'intval', (array) $ids );
 			default:
 				// Screens with their own storage export in id order, one batch at a time.
-				$all = $screen->query_ids( $sql, null, $offset + self::BATCH ) ?? array();
+				$all = $screen instanceof OwnsObjects ? $screen->query_ids( $sql, null, $offset + self::BATCH ) ?? array() : array();
 				return array_values( array_map( 'intval', array_slice( $all, $offset, self::BATCH ) ) );
 		}
 	}

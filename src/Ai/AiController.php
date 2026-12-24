@@ -12,6 +12,7 @@ use Corinthian\Rest\SetsController;
 use Corinthian\Screens\Screen;
 use Corinthian\Sets\ColumnSet;
 use CorinthianPro\Rest\EditController;
+use CorinthianPro\Screens\ScreenObjects;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -188,7 +189,7 @@ final class AiController {
 
 		$items = array();
 		foreach ( $ids as $id ) {
-			if ( ! EditController::can_edit( $screen, $id ) || ! $screen->user_can_read( $id ) ) {
+			if ( ! EditController::can_edit( $screen, $id ) || ! ScreenObjects::can_read( $screen, $id ) ) {
 				continue;
 			}
 			$current      = $type->edit_value( $id, $config, $screen );
