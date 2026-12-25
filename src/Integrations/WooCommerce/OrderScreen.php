@@ -3,6 +3,7 @@
 namespace CorinthianPro\Integrations\WooCommerce;
 
 use Corinthian\Screens\Screen;
+use CorinthianPro\Screens\OwnsObjects;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -10,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
  * The WooCommerce Orders list when orders live in the HPOS tables. Order ids are
  * not post ids there, so this screen reports its own object type, "order".
  */
-final class OrderScreen extends Screen {
+final class OrderScreen extends Screen implements OwnsObjects {
 
 	/** Query arg that marks the list's own order query, so other order queries are left alone. */
 	public const QUERY_FLAG = 'corinthian';

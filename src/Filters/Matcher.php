@@ -4,6 +4,7 @@ namespace CorinthianPro\Filters;
 
 use Corinthian\Screens\Screen;
 use Corinthian\Sets\ColumnSet;
+use CorinthianPro\Screens\OwnsObjects;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -119,7 +120,7 @@ final class Matcher {
 				remove_filter( 'sites_clauses', $apply );
 				break;
 			default:
-				$ids = $screen->query_ids( $sql, $within, $limit ) ?? array();
+				$ids = $screen instanceof OwnsObjects ? $screen->query_ids( $sql, $within, $limit ) ?? array() : array();
 		}
 		return array_values( array_map( 'intval', is_array( $ids ) ? $ids : array() ) );
 	}

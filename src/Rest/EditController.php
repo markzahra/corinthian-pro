@@ -9,6 +9,7 @@ use Corinthian\Plugin;
 use Corinthian\Rest\SetsController;
 use Corinthian\Screens\Screen;
 use Corinthian\Sets\ColumnSet;
+use CorinthianPro\Screens\OwnsObjects;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -181,7 +182,7 @@ final class EditController {
 			'comment' => (bool) get_comment( $id ) && current_user_can( 'edit_comment', $id ),
 			'term'    => self::can_edit_term( $screen, $id ),
 			'site'    => get_site( $id ) instanceof \WP_Site && current_user_can( 'manage_sites' ),
-			default   => $screen->can_edit_object( $id ),
+			default   => $screen instanceof OwnsObjects && $screen->can_edit_object( $id ),
 		};
 	}
 
@@ -197,7 +198,7 @@ final class EditController {
 			'comment' => clean_comment_cache( $id ),
 			'term'    => clean_term_cache( $id, $screen->subtype() ),
 			'site'    => clean_blog_cache( $id ),
-			default   => $screen->clean_object_cache( $id ),
+			default   => null,
 		};
 	}
 }

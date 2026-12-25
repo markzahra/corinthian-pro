@@ -56,6 +56,8 @@ class WooCommerceTest extends WP_UnitTestCase {
 			\WC_Post_Types::register_post_types();
 			\WC_Post_Types::register_taxonomies();
 			\WC_Post_Types::register_post_status();
+			// The capabilities WooCommerce just added are saved, but not in the role objects already loaded.
+			wp_roles()->for_site();
 		}
 		WooCommerceIntegration::add_types( Plugin::instance()->registry );
 	}

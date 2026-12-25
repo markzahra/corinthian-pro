@@ -7,6 +7,7 @@ use CorinthianPro\Filters\Matcher;
 use Corinthian\Plugin;
 use Corinthian\Rest\SetsController;
 use Corinthian\Sets\ColumnSet;
+use CorinthianPro\Screens\ScreenObjects;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -52,7 +53,7 @@ final class FormattingController {
 		}
 		$ids = array_slice( array_values( array_filter( array_map( 'absint', (array) $request->get_param( 'ids' ) ) ) ), 0, self::MAX_IDS );
 		// Matching reveals data about each id, so only consider ones this user may read.
-		$ids = array_values( array_filter( $ids, array( $screen, 'user_can_read' ) ) );
+		$ids = array_values( array_filter( $ids, static fn( int $id ) => ScreenObjects::can_read( $screen, $id ) ) );
 
 		$out = array();
 		foreach ( self::rules( $set ) as $rule ) {
