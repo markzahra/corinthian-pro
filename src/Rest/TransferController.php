@@ -48,9 +48,16 @@ final class TransferController {
 			array(
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'php' ),
-				'permission_callback' => $auth,
+				'permission_callback' => fn( WP_REST_Request $request ) => $auth() && self::can_manage_screen( (string) $this->plugin->sets->find( (int) $request['id'] )?->screen ),
 			)
 		);
+	}
+
+	/**
+	 * Sets for network admin screens belong to network admins, for reading as well as writing.
+	 */
+	private static function can_manage_screen( string $screen ): bool {
+		return ! str_starts_with( $screen, 'network-' ) || current_user_can( 'manage_network_options' );
 	}
 
 	/**
@@ -63,7 +70,7 @@ final class TransferController {
 			if ( $ids && ! in_array( $set->id, $ids, true ) ) {
 				continue;
 			}
-			if ( str_starts_with( $set->screen, 'network-' ) && ! current_user_can( 'manage_network_options' ) ) {
+			if ( ! self::can_manage_screen( $set->screen ) ) {
 				continue;
 			}
 			$data = $set->to_array();
@@ -94,7 +101,7 @@ final class TransferController {
 		foreach ( array_slice( $doc['sets'], 0, 200 ) as $data ) {
 			$data   = (array) $data;
 			$screen = (string) ( $data['screen'] ?? '' );
-			if ( ! $this->plugin->screens->get( $screen ) || ( str_starts_with( $screen, 'network-' ) && ! current_user_can( 'manage_network_options' ) ) ) {
+			if ( ! $this->plugin->screens->get( $screen ) || ! self::can_manage_screen( $screen ) ) {
 				$skipped[] = $screen;
 				continue;
 			}

@@ -64,6 +64,24 @@ class MultisiteTransferTest extends WP_UnitTestCase {
 		$this->assertContains( 'network-users', $export() );
 	}
 
+	public function test_exporting_a_network_set_as_php_needs_network_access(): void {
+		$sets    = Plugin::instance()->sets;
+		$network = $sets->save( $this->network_set() )->id;
+		$site    = $sets->save( array( 'screen' => 'users' ) + $this->network_set() )->id;
+		$status  = static fn( int $id ): int => rest_do_request( new WP_REST_Request( 'GET', '/corinthian/v1/transfer/php/' . $id ) )->get_status();
+
+		wp_set_current_user( $this->plain_admin );
+		$this->assertSame( 403, $status( $network ) );
+		$this->assertSame( 200, $status( $site ), 'single site sets still export for site admins' );
+		$this->assertSame( 404, $status( $site + 999 ), 'a set that does not exist' );
+
+		wp_set_current_user( $this->super );
+		$this->assertSame( 200, $status( $network ) );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+		$this->assertSame( 403, $status( $site ) );
+	}
+
 	public function test_uninstall_visits_every_site_not_just_the_first_hundred(): void {
 		$seen = null;
 		add_filter(
